@@ -1,0 +1,1 @@
+export const getInitials = (name: string) => name.substring(0, 2).toUpperCase();

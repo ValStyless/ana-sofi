@@ -1,0 +1,20 @@
+export const ZONAS_TOLUCA = [
+  "Zona Centro", 
+  "Zona Norte", 
+  "Zona Sur", 
+  "Cacalomacán",
+  "Calixtlahuaca",
+  "Capultitlán",
+  "San Andrés Cuexcontitlán",
+  "San Antonio Buenavista",
+  "San Buenaventura",
+  "San Cristóbal Huichochitlán",
+  "San Lorenzo Tepaltitlán",
+  "San Mateo Otzacatipan",
+  "San Mateo Oxtotitlán",
+  "San Pablo Autopan",
+  "Santa Ana Tlapaltitlán",
+  "Santa Cruz Atzcapotzaltongo",
+  "Tecaxic",
+  "Otra Zona / No Especificado"
+];

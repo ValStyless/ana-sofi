@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Cormorant Garamond", "EB Garamond", Georgia, serif;
+
+  --color-paper: #F4F0E8;
+  --color-ink: #0D1E3B;
+  --color-ink-700: #0D1E3B;
+  --color-ink-600: #203565;
+  --color-ink-500: #203565;
+  --color-ink-400: #C5A28C;
+  --color-ink-300: #E5CCB3;
+  --color-ink-200: #F4F0E8;
+  --color-ink-100: #F4F0E8;
+
+  --color-brand: #203565;
+  --color-brand-dark: #0D1E3B;
+  --color-brand-soft: #E5CCB3;
+}
+
+/* Clases base globales */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+/* Efectos de animaciones cinemáticas */
+.fade-up {
+  opacity: 0;
+  transform: translateY(28px);
+  filter: blur(2px);
+  transition: opacity 1100ms cubic-bezier(0.22, 1, 0.36, 1),
+              transform 1100ms cubic-bezier(0.22, 1, 0.36, 1),
+              filter 1100ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform, filter;
+}
+
+.fade-up.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+}
+
+/* Animación personalizada para loaders de formularios */
+.custom-loader::after {
+  content: '...';
+  animation: pulse 1.5s infinite;
+}
+
+/* Ocultar scrollbar para contenedores específicos */
+.no-scrollbar {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera */
+}
+
+/* Reutilizable: animación de aparición por filas */
+.fade-up {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 340ms ease, transform 340ms ease;
+}
+.fade-up.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
