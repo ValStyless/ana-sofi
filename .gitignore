@@ -5,3 +5,8 @@ dist/
 build/
 api/
 config/
+# Ignorar toda la carpeta api
+api/
+
+# Ignorar solo la carpeta config dentro de api-ana
+api-ana/config/
