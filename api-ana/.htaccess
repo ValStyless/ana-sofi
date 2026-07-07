@@ -1,0 +1,18 @@
+# 1. Desactivar MultiViews e Indexes para que IONOS no busque carpetas físicas
+Options -MultiViews
+Options -Indexes
+
+RewriteEngine On
+
+# 2. DEFINIR LA BASE: Le avisa a Apache que todo nace dentro de la carpeta /api
+RewriteBase /api/
+
+# 3. Si el archivo o carpeta real existen (como una foto física), los abre
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# 4. REGLA MAESTRA: Redirige todo de forma absoluta al index.php de la raíz de /api
+RewriteRule ^(.*)$ /api/index.php?_url_path_=$1 [QSA,L]
+
+# 5. Asegurar que Apache preserve Authorization para PHP-FPM/CGI
+SetEnvIf Authorization "(.*)" HTTP_AUTHORIZATION=$1

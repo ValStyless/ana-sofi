@@ -1,10 +1,10 @@
 export function getApiBaseUrl() {
-  // 1. Si estás desarrollando en tu computadora (Modo DEV), apunta a tu localhost
+  // En desarrollo, usa la ruta relativa para que Vite pueda hacer proxy al backend local.
   if (import.meta.env.DEV) {
-    return "http://localhost:3000/api"; 
+    return import.meta.env.VITE_API_BASE_URL || "/api";
   }
 
-  // 2. En producción (IONOS), usa la ruta relativa automática absoluta
+  // En producción, usa la ruta relativa absoluta.
   return "/api";
 }
 

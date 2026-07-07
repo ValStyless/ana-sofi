@@ -141,10 +141,11 @@ export default function ThreadDetail(props: ThreadDetailProps) {
       
       {/* COMENTARIOS RESPONSIVOS */}
       <div className="space-y-4 mb-32 w-full box-border">
-        {activeThread.posts?.map(post => {
+        {activeThread.posts?.map((post, index) => {
             const isMine = post.user.id === currentUser.id;
+            const itemKey = post.id ? `${post.id}` : `${post.user.id ?? 'user'}-${index}`;
             return (
-              <div key={post.id} className={`flex flex-col ${isMine ? "items-end" : "items-start"} w-full`}>
+              <div key={itemKey} className={`flex flex-col ${isMine ? "items-end" : "items-start"} w-full`}>
                 <div className="flex items-center gap-1.5 mb-1 px-2 text-[9px] md:text-[10px] font-lato tracking-wider uppercase text-[#203565]/60">
                   <span>{isMine ? "Tú" : post.user.username}</span>
                   <span>•</span>

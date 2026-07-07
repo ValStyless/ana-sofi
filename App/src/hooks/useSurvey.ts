@@ -2,8 +2,6 @@ import { useState } from "react";
 
 import { buildApiUrl } from "../config/api";
 
-const API_URL = buildApiUrl("");
-
 export function useSurvey() {
   const [answered, setAnswered] = useState(false);
   const [showSuccess, setShowSuccess] = useState(false);
@@ -14,10 +12,13 @@ export function useSurvey() {
     setAnswered(true);
     setShowSuccess(true);
 
+    const surveyUrl = buildApiUrl("misc/survey");
+    const surveyCountsUrl = buildApiUrl("misc/survey/counts");
+
     // Envío asíncrono en segundo plano; no bloqueamos la UI
     (async () => {
       try {
-        await fetch(`${API_URL}/misc/survey`, {
+        await fetch(surveyUrl, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ channel: channelId }),
@@ -27,7 +28,7 @@ export function useSurvey() {
       }
 
       try {
-        const r = await fetch(`${API_URL}/misc/survey/counts`);
+        const r = await fetch(surveyCountsUrl);
         if (r.ok) {
           const d = await r.json();
           // Por ahora no almacenamos los conteos en estado; reserva para futuras mejoras

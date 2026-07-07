@@ -1,0 +1,14 @@
+Options -MultiViews
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Dejar pasar las peticiones a la API
+  RewriteRule ^api/ - [L]
+
+  # Servir index.html para rutas del SPA
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule . /index.html [L]
+</IfModule>

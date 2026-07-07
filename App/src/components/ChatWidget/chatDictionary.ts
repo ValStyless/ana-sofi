@@ -21,14 +21,13 @@ export const chatDictionary = {
       
       equipo: "¡Nos emociona mucho que quieras formar parte de este movimiento!<br><br>Puedes sumarte de dos formas:<br>1. Llenando el formulario en nuestra sección de <a href='/contacto' class='text-[#C5A28C] underline font-bold'>Contacto</a>.<br>2. O registrándote directamente en nuestro <a href='/foro' class='text-[#C5A28C] underline font-bold'>Foro Ciudadano</a> para interactuar de inmediato. ¡Te esperamos!",
       
-      redes: "Conecta con nuestro trabajo diario. Sigue el proyecto oficial en <a href='https://www.facebook.com/tu-pagina' target='_blank' class='text-[#C5A28C] underline font-bold'>Facebook</a>, <a href='https://www.instagram.com/tu-pagina' target='_blank' class='text-[#C5A28C] underline font-bold'>Instagram</a> y <a href='https://www.tiktok.com/@tu-pagina' target='_blank' class='text-[#C5A28C] underline font-bold'>TikTok</a>.",
+      redes: "Conecta con nuestro trabajo diario. Sigue el proyecto oficial en <a href='https://www.facebook.com/share/1BB3ZRx8HK/?mibextid=wwXIfr' target='_blank' class='text-[#C5A28C] underline font-bold'>Facebook</a>, <a href='https://www.instagram.com/vaquitaan.0567?igsh=MXQ3aXJ6aDI5c2hwNw%3D%3D&utm_source=qr' target='_blank' class='text-[#C5A28C] underline font-bold'>Instagram</a> y <a href='https://www.tiktok.com/@vaquitaan.13?_r=1&_t=ZS-97hjOcYI8pz' target='_blank' class='text-[#C5A28C] underline font-bold'>TikTok</a>.",
       
       galeria: "Visita nuestra <b>Galería de Impacto</b> en la página principal para conocer nuestras actividades recientes con la comunidad.",
       registro: "<b>Comunidad Activa:</b> Para participar en el Foro de Discusión o reportar incidencias, es necesario registrarse. Visita la sección 'Iniciar sesión' en el menú superior.",
-      contacto: "Nos interesa tu perspectiva. Envíanos tus propuestas o comentarios en la sección de Contacto",
+      contacto: "Nos interesa tu perspectiva. Envíanos tus proposals o comentarios en la sección de Contacto",
       hello: "Hola. Es un gusto saludarte. ¿En qué te puedo ayudar hoy para conocer más sobre nuestro proyecto para Toluca?",
       default: "Para ofrecerte una atención detallada o recibir formalmente tu propuesta, por favor escríbenos en la sección de Contacto o participa en nuestro Foro Ciudadano."
     }
   }
 };
-

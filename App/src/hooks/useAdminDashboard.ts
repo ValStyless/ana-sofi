@@ -3,6 +3,17 @@ import { useNavigate } from 'react-router-dom';
 import { buildApiUrl } from '../config/api';
 import { User, SurveyStats, Proposal } from '../types/admin';
 
+async function readJsonResponse(res: Response) {
+  const text = await res.text();
+  if (!text) return null;
+
+  try {
+    return JSON.parse(text);
+  } catch {
+    throw new Error(text.slice(0, 200));
+  }
+}
+
 export function useAdminDashboard() {
   const navigate = useNavigate();
   
@@ -88,8 +99,8 @@ export function useAdminDashboard() {
 
         if (!usersRes.ok || !statsRes.ok) throw new Error('Acceso denegado. Credenciales inválidas.');
 
-        const usersData = await usersRes.json();
-        const statsData = await statsRes.json();
+        const usersData = await readJsonResponse(usersRes);
+        const statsData = await readJsonResponse(statsRes);
 
         if (usersData.users || Array.isArray(usersData)) {
           const list = usersData.users || usersData;
@@ -133,7 +144,7 @@ export function useAdminDashboard() {
 
         const statsRes = await fetch(buildApiUrl('admin/stats'), { method: 'GET', headers });
         if (statsRes.ok) {
-          const statsData = await statsRes.json();
+          const statsData = await readJsonResponse(statsRes);
           if (!mounted) return;
           if (statsData.survey) {
             setSurveyStats({
@@ -158,7 +169,7 @@ export function useAdminDashboard() {
 
         const usersRes = await fetch(buildApiUrl(`admin/users?${params.toString()}`), { method: 'GET', headers });
         if (usersRes.ok) {
-          const data = await usersRes.json();
+          const data = await readJsonResponse(usersRes);
           if (!mounted) return;
           const newUsers = data.users || data;
           if (Array.isArray(newUsers) && newUsers.length > 0) {
@@ -189,7 +200,7 @@ export function useAdminDashboard() {
 
           const res = await fetch(buildApiUrl(`admin/users?${params.toString()}`), { headers });
           if (res.ok) {
-            const data = await res.json();
+            const data = await readJsonResponse(res);
             const newUsers = data.users || data;
             setUsers(newUsers);
             setVisibleCount(newUsers.length || 0);
@@ -226,7 +237,7 @@ export function useAdminDashboard() {
           if (onlyAdmin) params.set('onlyAdmin', 'true');
           const res = await fetch(buildApiUrl(`admin/users?${params.toString()}`), { headers });
           if (res.ok) {
-            const data = await res.json();
+            const data = await readJsonResponse(res);
             const newUsers = data.users || data;
             setUsers((prev) => {
               const next = [...prev, ...newUsers];
@@ -318,7 +329,7 @@ export function useAdminDashboard() {
         body: JSON.stringify(editForm)
       });
       if (!res.ok) throw new Error('Error actualizando usuario');
-      const updated = await res.json();
+      const updated = await readJsonResponse(res);
       setUsers((prev) => prev.map((u) => u.id === userId ? { ...u, ...updated } : u));
       setEditingUserId(null); setEditForm(null);
     } catch (e) {
@@ -342,7 +353,7 @@ export function useAdminDashboard() {
 
       const res = await fetch(buildApiUrl(`proposals?${qs.toString()}`), { headers });
       if (!res.ok) throw new Error('Error cargando propuestas');
-      const data = await res.json();
+      const data = await readJsonResponse(res);
       const items: Proposal[] = Array.isArray(data) ? data : (data.proposals || []);
       
       if (!Array.isArray(data) && data.counts) {
@@ -439,7 +450,7 @@ export function useAdminDashboard() {
           body: JSON.stringify({ target, filename: file.name, data: dataUrl }) 
         });
         if (!res.ok) throw new Error('Fallo al subir');
-        const data = await res.json();
+        const data = await readJsonResponse(res);
         alert('Imagen subida: ' + (data.url || 'ok'));
       } catch (err) {
         console.error('Subida falló', err);
